@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anonymous sign-in allows link visitors to read the directory.
+    // App Check enforcement must also be enabled in Firebase Console.
+    match /accommodations/{id} {
+      allow read: if request.auth != null;
+      // All mutations use server callables with admin claims and validation.
+      allow write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
