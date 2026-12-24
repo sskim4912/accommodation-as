@@ -1,7 +1,0 @@
-{
-  "indexes": [],
-  "fieldOverrides": [
-    { "collectionGroup": "_smsJobs", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
-    { "collectionGroup": "_limits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] }
-  ]
-}
